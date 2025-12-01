@@ -1,0 +1,40 @@
+From: Automated Fixes <fixes@skywings.dev>
+Subject: Add onClick handlers to Navbar "Book Now" buttons
+Date: $(date)
+
+This patch adds scroll-to-booking functionality for "Book Now" buttons.
+
+diff --git a/src/components/Navbar.tsx b/src/components/Navbar.tsx
+--- a/src/components/Navbar.tsx
++++ b/src/components/Navbar.tsx
+@@ -44,7 +44,13 @@ const Navbar = () => {
+ 
+           {/* CTA Button */}
+           <div className="hidden md:block">
+-            <Button variant="secondary" size="default">
++            <Button 
++              variant="secondary" 
++              size="default"
++              onClick={() => {
++                document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
++              }}
++            >
+               Book Now
+             </Button>
+           </div>
+@@ -80,7 +86,13 @@ const Navbar = () => {
+               ))}
+               <div className="px-4 pt-2">
+-                <Button variant="secondary" size="default" className="w-full">
++                <Button 
++                  variant="secondary" 
++                  size="default" 
++                  className="w-full"
++                  onClick={() => {
++                    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
++                  }}
++                >
+                   Book Now
+                 </Button>
+               </div>
+

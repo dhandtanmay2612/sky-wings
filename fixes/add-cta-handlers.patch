@@ -1,0 +1,37 @@
+From: Automated Fixes <fixes@skywings.dev>
+Subject: Add onClick handlers to CTA buttons in HeroSection
+Date: $(date)
+
+This patch adds scroll-to-section functionality for CTA buttons.
+
+diff --git a/src/components/HeroSection.tsx b/src/components/HeroSection.tsx
+--- a/src/components/HeroSection.tsx
++++ b/src/components/HeroSection.tsx
+@@ -44,9 +44,21 @@ const HeroSection = () => {
+ 
+           {/* CTA Buttons */}
+           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+-            <Button variant="hero" size="lg" className="group">
++            <Button 
++              variant="hero" 
++              size="lg" 
++              className="group"
++              onClick={() => {
++                document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
++              }}
++            >
+               <Search className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" aria-hidden="true" />
+               Search Flights
+             </Button>
+-            <Button variant="outline" size="lg">
++            <Button 
++              variant="outline" 
++              size="lg"
++              onClick={() => {
++                document.getElementById('destinations')?.scrollIntoView({ behavior: 'smooth' });
++              }}
++            >
+               View Destinations
+             </Button>
+           </div>
+
